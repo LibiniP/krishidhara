@@ -1,0 +1,53 @@
+# Run everything on your own computer:   docker compose up --build
+#   Frontend  http://localhost:3000     Backend  http://localhost:8000/docs
+# (The original file only started the database; it still works with:  docker compose up -d database)
+services:
+  database:
+    image: timescale/timescaledb:latest-pg16   # PostgreSQL 16 + TimescaleDB (time-series)
+    container_name: krishidhara-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: krishidhara
+      POSTGRES_USER: krishi_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-krishi_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U krishi_user -d krishidhara"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: krishidhara-backend
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env       # your API keys (optional file)
+        required: false
+    environment:
+      # Inside Docker the database host is the service name "database", not localhost.
+      DATABASE_URL: postgresql+psycopg://krishi_user:${POSTGRES_PASSWORD:-krishi_password}@database:5432/krishidhara
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    container_name: krishidhara-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  timescale_data:

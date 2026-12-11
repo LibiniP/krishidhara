@@ -1,0 +1,57 @@
+# Production stack on a cloud server (used by the deploy workflow).
+# Images are built by GitHub Actions and pulled from GitHub Container Registry.
+# HTTPS is handled by Caddy automatically (needed for push notifications and the PWA).
+services:
+  database:
+    image: timescale/timescaledb:latest-pg16   # PostgreSQL 16 + TimescaleDB (time-series)
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: krishidhara
+      POSTGRES_USER: krishi_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U krishi_user -d krishidhara"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: ${IMAGE_PREFIX:?set IMAGE_PREFIX in .env}-backend:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://krishi_user:${POSTGRES_PASSWORD}@database:5432/krishidhara
+      CORS_ORIGINS: https://${APP_DOMAIN}
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    image: ${IMAGE_PREFIX}-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  timescale_data:
+  caddy_data:
+  caddy_config:

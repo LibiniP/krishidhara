@@ -1,0 +1,17 @@
+{
+  "train_rows": 11586,
+  "test_rows": 4414,
+  "classifier": {
+    "accuracy": 0.9422292705029451,
+    "f1": 0.946259220231823,
+    "roc_auc": 0.9516187643407079,
+    "random_forest_accuracy": 0.9311282283642954,
+    "baseline_logreg_accuracy": 0.912324422292705,
+    "majority_class_accuracy": 0.5376076121431808
+  },
+  "amount_regressor": {
+    "mae_mm": 0.1672626342708731,
+    "r2": 0.9995815777329161
+  },
+  "provided_sample_accuracy": 1.0
+}

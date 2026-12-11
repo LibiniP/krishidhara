@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.dump
+*.bak
+*.before_*
+i18n.backup.ts
+.venv/
+venv/
+__pycache__/
+node_modules/
+.next/
+mlruns/
+mlartifacts/
+mlflow.db

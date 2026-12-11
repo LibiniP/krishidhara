@@ -1,0 +1,37 @@
+{
+  "trained_at": "2026-12-01 07:54",
+  "train_rows": 11586,
+  "test_rows": 4414,
+  "split": "Train on 2015-2022, test on 2023-2025",
+  "models": [
+    {
+      "key": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "accuracy": 0.9422292705029451,
+      "f1": 0.946259220231823,
+      "roc_auc": 0.9516187643407079,
+      "selected": true
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest",
+      "accuracy": 0.9311282283642954,
+      "f1": 0.9361612767744645,
+      "roc_auc": 0.9497740483592464,
+      "selected": false
+    },
+    {
+      "key": "logistic_regression",
+      "name": "Logistic Regression (baseline)",
+      "accuracy": 0.912324422292705,
+      "f1": 0.9198923618298489,
+      "roc_auc": 0.9467868245840174,
+      "selected": false
+    }
+  ],
+  "amount_model": {
+    "name": "Gradient Boosting (water amount)",
+    "mae_mm": 0.1672626342708731,
+    "r2": 0.9995815777329161
+  }
+}

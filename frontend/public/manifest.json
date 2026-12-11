@@ -1,0 +1,10 @@
+{
+  "name": "KrishiDhara - Smart Irrigation",
+  "short_name": "KrishiDhara",
+  "description": "Smart irrigation and farm monitoring platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f8f2",
+  "theme_color": "#34794b",
+  "orientation": "portrait"
+}

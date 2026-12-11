@@ -1,0 +1,24 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+sqlalchemy
+psycopg[binary]
+
+# Authentication and security
+pwdlib[argon2]
+PyJWT[crypto]
+email-validator
+requests
+scikit-learn
+pandas
+joblib
+
+# Model experiment tracking (used by ml/train_model.py only)
+mlflow
+
+
+# Alerts, notifications and reports
+pywebpush
+reportlab
+
+python-multipart
