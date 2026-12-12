@@ -14,6 +14,7 @@ import type {
 import { translations } from "./i18n";
 import type { LanguageName, Strings } from "./i18n";
 import { useSpeech, useTranslated, useTranslatedMap } from "./useSarvam";
+import HelpTip from "./HelpTip";
 
 // Labels added for "why this advice", feedback and history. Sarvam AI translates these
 // from the English text; the hand-written Hindi/Kannada is only a fallback if Sarvam is unavailable.
@@ -297,6 +298,7 @@ export default function IrrigationAdvicePanel({ fields, weather, language, t: ba
 
         <label>
           {t.schedMethod}
+          <HelpTip id="method" language={language} align="right" />
           <select value={method} onChange={(e) => chooseMethod(e.target.value as IrrigationMethod)}>
             <option value="drip">{t.schedDrip}</option>
             <option value="sprinkler">{t.schedSprinkler}</option>
@@ -362,7 +364,7 @@ export default function IrrigationAdvicePanel({ fields, weather, language, t: ba
 
             <div className="confidence">
               <div className="confidence-label">
-                <span>{t.confidence}</span>
+                <span>{t.confidence}<HelpTip id="confidence" language={language} /></span>
                 <strong>{percent}%</strong>
               </div>
               <div
@@ -383,7 +385,7 @@ export default function IrrigationAdvicePanel({ fields, weather, language, t: ba
 
       {advice?.advice_id && (
         <div className="feedback-row">
-          <span>{t.didYouTitle}</span>
+          <span>{t.didYouTitle}<HelpTip id="feedback" language={language} align="right" /></span>
           <div>
             {(["irrigated", "skipped"] as const).map((choice) => (
               <button

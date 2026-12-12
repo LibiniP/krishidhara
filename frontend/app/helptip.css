@@ -1,0 +1,15 @@
+.help-tip { position: relative; display: inline-flex; vertical-align: middle; margin-left: 6px; }
+.help-tip-btn {
+  width: 20px; height: 20px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 1.5px solid #378052; background: #fff; color: #378052;
+  font: 700 12px/1 system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center;
+}
+.help-tip-btn:hover, .help-tip-btn:focus-visible, .help-tip-btn[aria-expanded="true"] { background: #378052; color: #fff; outline: none; }
+.help-tip-pop {
+  position: absolute; z-index: 50; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(260px, 70vw); padding: 10px 12px; border-radius: 10px;
+  background: #1f3d2b; color: #fff; font: 400 13px/1.45 system-ui, sans-serif; text-align: left;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); white-space: normal; font-weight: 400; text-transform: none; letter-spacing: 0;
+}
+.help-tip.help-left .help-tip-pop { left: auto; right: -8px; transform: none; }
+.help-tip.help-right .help-tip-pop { left: -8px; right: auto; transform: none; }

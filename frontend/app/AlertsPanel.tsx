@@ -6,6 +6,7 @@ import type { AlertItem, AlertSeverity, AlertState, RegisteredField } from "./ap
 import { ALERTS_CHANGED_EVENT } from "./AlertControls";
 import AlertSpeaker from "./AlertSpeaker";
 import type { LanguageName, Strings } from "./i18n";
+import HelpTip from "./HelpTip";
 
 type Props = {
   fields: RegisteredField[];
@@ -201,7 +202,7 @@ export default function AlertsPanel({ fields, language, t }: Props) {
       <div className="alerts-head">
         <div>
           <span className="eyebrow">{t.alEyebrow}</span>
-          <h2>{t.alTitle}</h2>
+          <h2>{t.alTitle}<HelpTip id="alertLevels" language={language} align="right" /></h2>
           <p>{t.alIntro}</p>
         </div>
       </div>
