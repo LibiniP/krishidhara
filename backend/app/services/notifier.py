@@ -54,7 +54,23 @@ def send_push(subscriptions: list, title: str, body: str, url: str = "/") -> lis
 
 
 # ---------------- SMS (Twilio) ----------------
+def send_telegram(text: str) -> tuple:
+    """Free alert channel: sends the message to your Telegram bot chat."""
+    try:
+        r = requests.post(
+            f"https://api.telegram.org/bot{config.TELEGRAM_BOT_TOKEN}/sendMessage",
+            json={"chat_id": config.TELEGRAM_CHAT_ID, "text": text[:4000]}, timeout=15)
+        if r.status_code == 200:
+            return "sent", "ok|sent by Telegram bot (free)"
+        return "failed", f"error|Telegram {r.status_code}: {r.text[:120]}"
+    except Exception as e:
+        return "failed", "error|" + str(e)[:150]
+
+
 def send_sms(to_phone: str, text: str) -> tuple:
+    twilio_ready = bool(config.TWILIO_ACCOUNT_SID and config.TWILIO_AUTH_TOKEN and config.TWILIO_FROM_NUMBER)
+    if not twilio_ready and config.TELEGRAM_BOT_TOKEN and config.TELEGRAM_CHAT_ID:
+        return send_telegram(text)
     if not (config.TWILIO_ACCOUNT_SID and config.TWILIO_AUTH_TOKEN and config.TWILIO_FROM_NUMBER):
         return "skipped", "no_keys|Twilio keys are not set up on the server"
     if not (to_phone or "").strip():
