@@ -4,6 +4,8 @@ import io
 import json
 from datetime import datetime, timedelta, timezone
 
+from app import config
+
 from sqlalchemy.orm import Session
 
 from app.alert_models import Alert
@@ -40,6 +42,7 @@ def collect(db: Session, field: Field, days: int) -> dict:
         "alerts": len(alerts),
         "critical_alerts": sum(1 for a in alerts if a.severity == "critical"),
         "advice_given": len(advice),
+        # Followed = the farmer did what the advice said (irrigate -> "irrigated", wait -> "skipped").
         "advice_answered": sum(1 for a in advice if getattr(a, "feedback", None) in ("irrigated", "skipped")),
         "advice_followed": sum(1 for a in advice if (a.irrigation_required and getattr(a, "feedback", None) == "irrigated")
                                or (not a.irrigation_required and getattr(a, "feedback", None) == "skipped")),
@@ -47,8 +50,23 @@ def collect(db: Session, field: Field, days: int) -> dict:
     return {"readings": rows, "alerts": alerts, "advice": advice, "summary": summary, "days": days}
 
 
+def _local_tz() -> timezone:
+    """Report times are shown in this offset (default +05:30, India). Set REPORT_UTC_OFFSET_MINUTES in .env to change."""
+    return timezone(timedelta(minutes=config.REPORT_UTC_OFFSET_MINUTES))
+
+
+def tz_label() -> str:
+    m = config.REPORT_UTC_OFFSET_MINUTES
+    sign = "+" if m >= 0 else "-"
+    return f"UTC{sign}{abs(m) // 60:02d}:{abs(m) % 60:02d}"
+
+
 def _fmt(dt) -> str:
-    return dt.strftime("%Y-%m-%d %H:%M") if dt else ""
+    if not dt:
+        return ""
+    if dt.tzinfo is None:           # databases such as SQLite return naive times; ours are stored in UTC
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(_local_tz()).strftime("%Y-%m-%d %H:%M")
 
 
 def build_csv(field: Field, data: dict) -> bytes:
@@ -88,7 +106,7 @@ def build_pdf(field: Field, farmer_name: str, data: dict) -> bytes:
                             bottomMargin=1.6 * cm, title=f"Field report - {field.name}")
     sm = data["summary"]
     el = [Paragraph("KrishiDhara - Field Report", st["Title"]),
-          Paragraph(f"Generated {datetime.now():%d %b %Y %H:%M} | Last {data['days']} days | Farmer: {farmer_name}", st["Normal"]),
+          Paragraph(f"Generated {datetime.now(_local_tz()):%d %b %Y %H:%M} ({tz_label()}) | Last {data['days']} days | Farmer: {farmer_name}", st["Normal"]),
           Spacer(1, 10)]
 
     def table(rows, widths, head=True):
@@ -129,7 +147,7 @@ def build_pdf(field: Field, farmer_name: str, data: dict) -> bytes:
 
     el.append(Paragraph("Alerts", st["Heading2"]))
     if data["alerts"]:
-        rows = [["Time", "Severity", "Type", "Message"]] + [
+        rows = [[f"Time ({tz_label()})", "Severity", "Type", "Message"]] + [
             [_fmt(a.created_at), a.severity, a.kind, Paragraph(a.message, small)] for a in data["alerts"][-40:]]
         el.append(table(rows, [3 * cm, 2 * cm, 3 * cm, 9 * cm]))
     else:
@@ -137,7 +155,7 @@ def build_pdf(field: Field, farmer_name: str, data: dict) -> bytes:
 
     el.append(Paragraph("Irrigation advice", st["Heading2"]))
     if data["advice"]:
-        rows = [["Time", "Advice", "Amount", "Farmer"]] + [
+        rows = [[f"Time ({tz_label()})", "Advice", "Amount", "Farmer"]] + [
             [_fmt(a.created_at), "Irrigate" if a.irrigation_required else "Wait",
              f"{a.recommended_amount_mm or 0:.0f} mm", {"irrigated": "Irrigated", "skipped": "Skipped"}.get(a.feedback, "No answer")]
             for a in data["advice"][-40:]]
