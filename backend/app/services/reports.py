@@ -40,7 +40,9 @@ def collect(db: Session, field: Field, days: int) -> dict:
         "alerts": len(alerts),
         "critical_alerts": sum(1 for a in alerts if a.severity == "critical"),
         "advice_given": len(advice),
-        "advice_followed": sum(1 for a in advice if getattr(a, "feedback", None) == "irrigated"),
+        "advice_answered": sum(1 for a in advice if getattr(a, "feedback", None) in ("irrigated", "skipped")),
+        "advice_followed": sum(1 for a in advice if (a.irrigation_required and getattr(a, "feedback", None) == "irrigated")
+                               or (not a.irrigation_required and getattr(a, "feedback", None) == "skipped")),
     }
     return {"readings": rows, "alerts": alerts, "advice": advice, "summary": summary, "days": days}
 
@@ -108,7 +110,7 @@ def build_pdf(field: Field, farmer_name: str, data: dict) -> bytes:
     el.append(table([["Sensor readings", sm["readings"]],
                      ["Soil moisture (min / avg / max)", f"{f1(sm['moisture_min'])} / {f1(sm['moisture_avg'])} / {f1(sm['moisture_max'])}"],
                      ["Alerts (critical)", f"{sm['alerts']} ({sm['critical_alerts']})"],
-                     ["Irrigation advice followed", f"{sm['advice_followed']} of {sm['advice_given']}"]],
+                     ["Advice followed", f"{sm['advice_followed']} of {sm['advice_answered']} answered ({sm['advice_given']} given)"]],
                     [7 * cm, 10 * cm], head=False))
 
     pts = [(i, x["value"]) for i, x in enumerate(r for r in data["readings"] if r["type"] == "soil_moisture" and r["value"] is not None)]
