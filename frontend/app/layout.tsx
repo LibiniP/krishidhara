@@ -4,6 +4,7 @@ import "./globals.css";
 import "./theme.css";
 import RegisterSW from "./RegisterSW";
 
+import DeviceShell from "./DeviceShell";
 // Headings: Bricolage Grotesque (Latin). Body: Mukta, which has Latin and Devanagari (Hindi).
 // Noto Sans Kannada covers Kannada. Each script falls back to the next font in the list.
 const display = Bricolage_Grotesque({
@@ -52,7 +53,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${kannada.variable}`}>
-      <body><RegisterSW />{children}</body>
+      <body><RegisterSW /><DeviceShell>{children}</DeviceShell></body>
     </html>
   );
 }
