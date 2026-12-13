@@ -2089,3 +2089,15 @@ html[data-view="mobile"] .chatbot { right: calc(50% - 215px + 12px); }
   .dashboard-page .dashboard-container { padding-left: 8px; padding-right: 8px; }
   .dashboard-page .bottom-nav-item { font-size: 0.62rem; }
 }
+
+@media (max-width: 640px) {
+  html:not([data-view="laptop"]) .dashboard-page input[type="checkbox"],
+  html:not([data-view="laptop"]) .dashboard-page input[type="radio"] {
+    width: 20px; height: 20px; min-height: 0; flex: none; margin: 0; accent-color: #25603a;
+  }
+  html:not([data-view="laptop"]) .dashboard-page label:has(> input[type="checkbox"]),
+  html:not([data-view="laptop"]) .dashboard-page label:has(> input[type="radio"]) {
+    display: flex; align-items: center; gap: 10px; min-height: 36px;
+  }
+  html:not([data-view="laptop"]) .dashboard-page label small { display: block; }
+}
