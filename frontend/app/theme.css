@@ -1983,3 +1983,109 @@
 
 .chat-input .chat-mic { width: 40px; min-height: 40px; padding: 0; flex: none; background: #e8f1e4; color: #25603a; border: 1.5px solid #25603a; font-size: 1rem; }
 .chat-input .chat-mic.recording { background: #b3261e; border-color: #b3261e; color: #fff; }
+
+/* ============================================================
+   VIEW TOGGLE + MOBILE LAYOUT - paste at the VERY END of theme.css
+   - Phones get the mobile layout automatically.
+   - The 💻/📱 button in the top bar forces Laptop or Phone view.
+   ============================================================ */
+.view-toggle { border: 1.5px solid var(--line, #d9d2c0); background: #fff; border-radius: 999px; min-width: 38px; height: 36px; padding: 0 10px; font-size: 1rem; cursor: pointer; }
+.view-toggle:hover { background: var(--chip, #eef3e8); }
+
+/* A) real phones (unless the person chose Laptop view) */
+@media (max-width: 640px) {
+html:not([data-view="laptop"]),
+html:not([data-view="laptop"]) body { overflow-x: hidden; }
+html:not([data-view="laptop"]) .dashboard-page img,
+html:not([data-view="laptop"]) .dashboard-page svg,
+html:not([data-view="laptop"]) .dashboard-page canvas { max-width: 100%; }
+html:not([data-view="laptop"]) .dashboard-page .dashboard-nav { min-height: 56px; padding: 0 12px; gap: 8px; }
+html:not([data-view="laptop"]) .dashboard-page .language-select { max-width: 110px; font-size: 0.85rem; }
+html:not([data-view="laptop"]) .dashboard-page .logout-button { padding: 8px 12px; font-size: 0.85rem; }
+html:not([data-view="laptop"]) .dashboard-page .dashboard-container { padding: 12px 12px 96px; }
+html:not([data-view="laptop"]) .dashboard-page .dashboard-container > * + * { margin-top: 14px; }
+html:not([data-view="laptop"]) .dashboard-page .overview-card,
+html:not([data-view="laptop"]) .dashboard-page .farm-details-card,
+html:not([data-view="laptop"]) .dashboard-page .chart-card,
+html:not([data-view="laptop"]) .dashboard-page .advice-card,
+html:not([data-view="laptop"]) .dashboard-page .alerts-card,
+html:not([data-view="laptop"]) .dashboard-page .model-compare,
+html:not([data-view="laptop"]) .dashboard-page .schedule-card { padding: 16px 14px; border-radius: 16px; margin-left: 0; margin-right: 0; }
+html:not([data-view="laptop"]) .dashboard-page h1 { font-size: 1.5rem; line-height: 1.2; }
+html:not([data-view="laptop"]) .dashboard-page h2 { font-size: 1.2rem; line-height: 1.25; }
+html:not([data-view="laptop"]) .dashboard-page p { font-size: 0.95rem; line-height: 1.5; }
+html:not([data-view="laptop"]) .dashboard-page .sensor-grid,
+html:not([data-view="laptop"]) .dashboard-page .feature-grid,
+html:not([data-view="laptop"]) .dashboard-page .farm-detail-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+html:not([data-view="laptop"]) .dashboard-page .hero-buttons { flex-direction: column; align-items: stretch; }
+html:not([data-view="laptop"]) .dashboard-page input,
+html:not([data-view="laptop"]) .dashboard-page select,
+html:not([data-view="laptop"]) .dashboard-page textarea { font-size: 16px; min-height: 44px; width: 100%; box-sizing: border-box; }
+html:not([data-view="laptop"]) .dashboard-page .primary-button,
+html:not([data-view="laptop"]) .dashboard-page .secondary-button { width: 100%; min-height: 46px; }
+html:not([data-view="laptop"]) .dashboard-page .monitoring-controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+html:not([data-view="laptop"]) .dashboard-page .readings-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+html:not([data-view="laptop"]) .dashboard-page .alerts-bar { display: grid; grid-template-columns: minmax(0, 1fr); }
+html:not([data-view="laptop"]) .dashboard-page .alert-ch li { font-size: 0.82rem; }
+html:not([data-view="laptop"]) .dashboard-page .bell-pop { position: fixed; left: 12px; right: 12px; top: 62px; width: auto; max-height: 70vh; overflow-y: auto; }
+html:not([data-view="laptop"]) .dashboard-page .bottom-nav { padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+html:not([data-view="laptop"]) .dashboard-page .bottom-nav-item { min-height: 52px; font-size: 0.68rem; padding: 4px 2px; }
+html:not([data-view="laptop"]) .dashboard-page .bottom-nav-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html:not([data-view="laptop"]) .chatbot { right: 12px; bottom: 76px; }
+html:not([data-view="laptop"]) .chat-window { position: fixed; left: 8px; right: 8px; bottom: 76px; width: auto; height: min(70vh, 520px); }
+}
+
+/* B) Phone view chosen on a big screen */
+html[data-view="mobile"],
+html[data-view="mobile"] body { overflow-x: hidden; }
+html[data-view="mobile"] .dashboard-page img,
+html[data-view="mobile"] .dashboard-page svg,
+html[data-view="mobile"] .dashboard-page canvas { max-width: 100%; }
+html[data-view="mobile"] .dashboard-page .dashboard-nav { min-height: 56px; padding: 0 12px; gap: 8px; }
+html[data-view="mobile"] .dashboard-page .language-select { max-width: 110px; font-size: 0.85rem; }
+html[data-view="mobile"] .dashboard-page .logout-button { padding: 8px 12px; font-size: 0.85rem; }
+html[data-view="mobile"] .dashboard-page .dashboard-container { padding: 12px 12px 96px; }
+html[data-view="mobile"] .dashboard-page .dashboard-container > * + * { margin-top: 14px; }
+html[data-view="mobile"] .dashboard-page .overview-card,
+html[data-view="mobile"] .dashboard-page .farm-details-card,
+html[data-view="mobile"] .dashboard-page .chart-card,
+html[data-view="mobile"] .dashboard-page .advice-card,
+html[data-view="mobile"] .dashboard-page .alerts-card,
+html[data-view="mobile"] .dashboard-page .model-compare,
+html[data-view="mobile"] .dashboard-page .schedule-card { padding: 16px 14px; border-radius: 16px; margin-left: 0; margin-right: 0; }
+html[data-view="mobile"] .dashboard-page h1 { font-size: 1.5rem; line-height: 1.2; }
+html[data-view="mobile"] .dashboard-page h2 { font-size: 1.2rem; line-height: 1.25; }
+html[data-view="mobile"] .dashboard-page p { font-size: 0.95rem; line-height: 1.5; }
+html[data-view="mobile"] .dashboard-page .sensor-grid,
+html[data-view="mobile"] .dashboard-page .feature-grid,
+html[data-view="mobile"] .dashboard-page .farm-detail-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+html[data-view="mobile"] .dashboard-page .hero-buttons { flex-direction: column; align-items: stretch; }
+html[data-view="mobile"] .dashboard-page input,
+html[data-view="mobile"] .dashboard-page select,
+html[data-view="mobile"] .dashboard-page textarea { font-size: 16px; min-height: 44px; width: 100%; box-sizing: border-box; }
+html[data-view="mobile"] .dashboard-page .primary-button,
+html[data-view="mobile"] .dashboard-page .secondary-button { width: 100%; min-height: 46px; }
+html[data-view="mobile"] .dashboard-page .monitoring-controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+html[data-view="mobile"] .dashboard-page .readings-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+html[data-view="mobile"] .dashboard-page .alerts-bar { display: grid; grid-template-columns: minmax(0, 1fr); }
+html[data-view="mobile"] .dashboard-page .alert-ch li { font-size: 0.82rem; }
+html[data-view="mobile"] .dashboard-page .bell-pop { position: fixed; left: 12px; right: 12px; top: 62px; width: auto; max-height: 70vh; overflow-y: auto; }
+html[data-view="mobile"] .dashboard-page .bottom-nav { padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+html[data-view="mobile"] .dashboard-page .bottom-nav-item { min-height: 52px; font-size: 0.68rem; padding: 4px 2px; }
+html[data-view="mobile"] .dashboard-page .bottom-nav-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html[data-view="mobile"] .chatbot { right: 12px; bottom: 76px; }
+html[data-view="mobile"] .chat-window { position: fixed; left: 8px; right: 8px; bottom: 76px; width: auto; height: min(70vh, 520px); }
+
+/* forced phone view on a big screen: a centred phone-width column */
+html[data-view="mobile"] body { max-width: 430px; margin: 0 auto; box-shadow: 0 0 0 1px #d9d2c0, 0 0 40px rgba(0,0,0,.12); min-height: 100vh; }
+html[data-view="mobile"] .dashboard-page .bottom-nav { left: 50%; right: auto; width: min(430px, 100%); transform: translateX(-50%); }
+html[data-view="mobile"] .auth-page { grid-template-columns: minmax(0, 1fr); }
+html[data-view="mobile"] .auth-page .auth-art { display: none; }
+html[data-view="mobile"] .dashboard-page .nav-welcome { display: none; }
+html[data-view="mobile"] .chat-window { left: calc(50% - 422px/2); right: auto; width: 422px; max-width: calc(100% - 16px); }
+html[data-view="mobile"] .chatbot { right: calc(50% - 215px + 12px); }
+
+@media (max-width: 360px) {
+  .dashboard-page .dashboard-container { padding-left: 8px; padding-right: 8px; }
+  .dashboard-page .bottom-nav-item { font-size: 0.62rem; }
+}

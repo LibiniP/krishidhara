@@ -14,6 +14,7 @@ import BottomNav from "./BottomNav";
 import type { TabId } from "./BottomNav";
 import AlertsPanel from "./AlertsPanel";
 import { useSarvamStrings } from "./sarvamUi";
+import ViewToggle from "./ViewToggle";
 
 
 import {
@@ -1392,6 +1393,7 @@ export default function Home() {
             <div className="dashboard-nav-right">
               <LanguageSelector language={language} setLanguage={changeLanguage} />
               <AlertControls fields={fields} language={language} t={t} onViewAll={() => setTab("alerts")} />
+              <ViewToggle />
 
               <span className="nav-welcome">
                 {t.hello}, {farmer.name || "Farmer"}
