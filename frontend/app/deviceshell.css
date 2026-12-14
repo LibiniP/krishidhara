@@ -67,3 +67,17 @@
   .dashboard-page .dashboard-nav .brand { font-size: 16px; }
   .dashboard-page .dashboard-nav .language-switch button { min-width: 26px; padding: 0 5px; }
 }
+
+/* ---------- three-dot view menu (top right) ---------- */
+.device-menu { position: fixed; top: 16px; right: 8px; z-index: 1200; font-family: system-ui, "Segoe UI", sans-serif; }
+.device-dots {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #d3dccf;
+  background: rgba(255, 255, 255, 0.97); color: #1f4a30; cursor: pointer; box-shadow: 0 2px 8px rgba(20, 50, 30, 0.18);
+}
+.device-dots svg { width: 16px; height: 16px; }
+.device-dots:hover { background: #eaf3ea; }
+.device-dots:focus-visible { outline: 3px solid #2f66a8; outline-offset: 2px; }
+.device-menu .device-toolbar {
+  position: absolute; top: 38px; right: 0; left: auto; bottom: auto; flex-direction: column; align-items: stretch; flex-wrap: nowrap; width: max-content;
+}
+.device-menu .device-install { justify-content: center; }

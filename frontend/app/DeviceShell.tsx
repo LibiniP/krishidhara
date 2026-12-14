@@ -55,6 +55,7 @@ export default function DeviceShell({ children }: { children: React.ReactNode })
   const [installed, setInstalled] = useState(false);
   const [dismissed, setDismissed] = useState(true);
   const [iosHelp, setIosHelp] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     let emb = false;
@@ -98,7 +99,22 @@ export default function DeviceShell({ children }: { children: React.ReactNode })
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest(".device-menu")) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onClick);
+    };
+  }, [menuOpen]);
+
   const choose = useCallback((next: View) => {
+    setMenuOpen(false);
     setView(next);
     try {
       localStorage.setItem(KEY, next === "phone" ? "mobile" : "laptop");
@@ -150,24 +166,35 @@ export default function DeviceShell({ children }: { children: React.ReactNode })
   }
 
   const toolbar = (
-    <div className="device-toolbar" role="toolbar" aria-label="View options">
-      <div className="device-seg" role="radiogroup" aria-label="Screen view">
-        <button type="button" role="radio" aria-checked={view === "laptop"} className={view === "laptop" ? "on" : ""} onClick={() => choose("laptop")}>
-          {Icon.laptop}
-          <span>Laptop</span>
-        </button>
-        <button type="button" role="radio" aria-checked={view === "phone"} className={view === "phone" ? "on" : ""} onClick={() => choose("phone")}>
-          {Icon.phone}
-          <span>Phone</span>
-        </button>
-      </div>
-      {canInstall && (
-        <button type="button" className="device-install" onClick={install}>
-          {Icon.install}
-          <span>Install app</span>
-        </button>
+    <div className="device-menu">
+      <button type="button" className="device-dots" aria-label="View options" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="5" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="12" cy="19" r="2" />
+        </svg>
+      </button>
+      {menuOpen && (
+        <div className="device-toolbar" role="menu" aria-label="View options">
+          <div className="device-seg" role="radiogroup" aria-label="Screen view">
+            <button type="button" role="radio" aria-checked={view === "laptop"} className={view === "laptop" ? "on" : ""} onClick={() => choose("laptop")}>
+              {Icon.laptop}
+              <span>Laptop</span>
+            </button>
+            <button type="button" role="radio" aria-checked={view === "phone"} className={view === "phone" ? "on" : ""} onClick={() => choose("phone")}>
+              {Icon.phone}
+              <span>Phone</span>
+            </button>
+          </div>
+          {canInstall && (
+            <button type="button" className="device-install" onClick={install}>
+              {Icon.install}
+              <span>Install app</span>
+            </button>
+          )}
+          {iosHelp && <p className="device-help">Tap the Share button, then “Add to Home Screen”.</p>}
+        </div>
       )}
-      {iosHelp && <p className="device-help">Tap the Share button, then “Add to Home Screen”.</p>}
     </div>
   );
 
