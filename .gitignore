@@ -13,3 +13,8 @@ node_modules/
 mlruns/
 mlartifacts/
 mlflow.db
+krishi.dump
+.pytest_cache/
+*.db
+loadtest/results*
+*.tsbuildinfo

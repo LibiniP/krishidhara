@@ -91,6 +91,8 @@ Training uses 2015–2022 (11,586 rows) and testing uses 2023–2025 (4,414 rows
 | Random Forest | 93.1 % | 93.6 % | 95.0 % |
 | Logistic Regression (baseline) | 91.2 % | 92.0 % | 94.7 % |
 
+> **Read these scores with care.** The labels are simulated from agronomic rules (see the honest note below), so these numbers show how well the model reproduces that rule-based policy on unseen years. They are not accuracy on a real farm.
+
 The majority-class baseline is 53.8 %. The water-amount model reaches an MAE of about 0.17 mm.
 An **LSTM** (7-reading window) was trained on the same split for comparison. Its results and the comparison chart are in `backend/ml/reports/`. Gradient Boosting stays selected because the data is small and tabular, which suits tree models.
 
