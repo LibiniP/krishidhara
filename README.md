@@ -4,8 +4,6 @@
 It combines live weather, soil-moisture sensor readings and a trained machine-learning model, then tells the
 farmer in **English, Hindi or Kannada** (text and voice) and sends alerts to their phone when something needs attention.
 
-> Built as an Infosys Springboard virtual-internship project at Amrita Vishwa Vidyapeetham, Bengaluru.
-
 ---
 
 ## Contents
